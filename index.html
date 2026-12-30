@@ -25,6 +25,48 @@ main{max-width:850px;margin:auto;padding:30px 18px 70px}.section{padding:65px 0 
 .footer{text-align:center;color:#9a8777;font:italic 16px 'Playfair Display',serif;padding:35px 10px}.tiny{font-size:11px;color:#9a8777;line-height:1.6}.admin{max-width:600px;margin:10px auto 30px;padding:17px;background:#eee3d4;border:1px dashed #c9b69d;font-size:12px;color:#68584b}.admin summary{cursor:pointer;font-weight:600;color:var(--wine)}.admin label{display:inline-block;margin:9px 12px 0 0}.admin input[type=file]{max-width:180px;font-size:11px}.admin input[type=text]{width:100%;padding:8px;border:1px solid #d4c3ae;background:#fffaf2;margin:5px 0 10px}.admin .tip{margin-top:9px;color:#806f61}
 @media(min-width:650px){.reason-grid{grid-template-columns:repeat(3,1fr)}.memory{grid-template-columns:140px 1fr;padding:16px 20px}.section{padding-top:80px}}
 @media(max-width:390px){.memory{grid-template-columns:90px 1fr;gap:12px;padding:10px}.memory h3{font-size:19px}.paper{padding:18px}.reason-grid{gap:8px}.flip{padding:16px 10px}}
+/* bigger text and buttons */
+.hero-inner{max-width:900px}
+.eyebrow{font-size:clamp(13px,1.5vw,18px)}
+.hero h1{font-size:clamp(64px,13vw,140px)}
+.hero p{font-size:clamp(21px,2.4vw,32px)!important;line-height:1.5}
+.primary{font-size:clamp(19px,1.8vw,25px);padding:20px 38px}
+.small-note{font-size:clamp(15px,1.3vw,18px)}
+.music-control{font-size:17px;padding:14px 21px}
+main{max-width:1050px}
+.kicker{font-size:14px}
+h2{font-size:clamp(36px,7vw,60px)}
+.intro{font-size:clamp(20px,2vw,24px);max-width:700px}
+.memory h3{font-size:clamp(23px,3vw,32px)}
+.memory p{font-size:clamp(16px,1.8vw,20px)}
+.photo{font-size:34px}
+.flip{min-height:170px}
+.flip .front{font-size:clamp(21px,2.3vw,26px)}
+.flip .back{font-size:clamp(16px,1.6vw,19px)}
+.tap{font-size:12px}
+.family-photo{max-width:620px}
+.family-photo .caption{font-size:28px}
+.cake{font-size:130px}
+.wish{font-size:clamp(22px,2.4vw,28px);max-width:640px}
+.letter{font-size:clamp(19px,1.9vw,23px);max-width:780px}
+.footer{font-size:21px}
+.tiny{font-size:16px}
+@media(min-width:650px){.memory{grid-template-columns:220px 1fr;gap:28px}}
+@media(max-width:480px){.music-control{font-size:14px;padding:11px 15px}.eyebrow{letter-spacing:.14em}.memory{grid-template-columns:115px 1fr}}
+/* fun extras */
+.primary{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 12px #f1dfc122}}
+.bit{position:fixed;z-index:50;pointer-events:none;left:0;top:0}
+.floaty{position:absolute;bottom:-50px;color:#e6c999;opacity:.5;animation:rise linear infinite;pointer-events:none}@keyframes rise{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.js .memory,.js .family-photo,.js .flip{opacity:0;translate:0 40px;transition:opacity .8s,translate .8s}.js .seen{opacity:1!important;translate:0 0!important}
+.photo img{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:40;background:#2a0f1aee;display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:20px;border:0}.zoom.on{display:flex}.zoom img{max-width:100%;max-height:90vh;border:10px solid #fff;box-shadow:0 10px 50px #000}
+.flip.open{background:#f6e6cd;animation:pop .4s}@keyframes pop{50%{transform:scale(1.06)}}
+.secret{display:none;text-align:center;margin-top:24px;font:italic clamp(21px,2.4vw,28px) 'Playfair Display',serif;color:var(--wine)}.secret.on{display:block;animation:fade .8s}
+.scratch{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;cursor:grab}
+.candles button{border:0;background:none;font-size:46px;padding:6px 10px;transition:.4s}.candles button.out{opacity:.3;filter:grayscale(1);transform:scale(.85)}
+.envelope{animation:wiggle 3s infinite}@keyframes wiggle{0%,80%,100%{transform:rotate(0)}85%,95%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}}
+.letter.show p{opacity:0;animation:fade 1s forwards}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
@@ -37,7 +79,7 @@ main{max-width:850px;margin:auto;padding:30px 18px 70px}.section{padding:65px 0 
   <p style="margin-top:4px;font:italic 17px 'Playfair Display',serif;color:#e6c999">My Yaara ♥</p>
   <p>A little world called us.</p><div class="rule"></div>
   <p style="font-size:16px">Five years of memories. A million little reasons.<br>And so much more still waiting for us.</p>
-  <button class="primary" onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">Open your surprise&nbsp; ♥</button>
+  <button class="primary" onclick="openSurprise()">Open your surprise&nbsp; ♥</button>
   <div class="small-note">Made especially for you, by your favourite person.</div>
  </div>
 </section>
@@ -64,16 +106,17 @@ main{max-width:850px;margin:auto;padding:30px 18px 70px}.section{padding:65px 0 
    <button class="flip" onclick="this.classList.toggle('open')"><span class="front">The father you are</span><span class="back">Khadija and Osman are lucky to have you. So am I.</span><div class="tap">Tap to reveal ♥</div></button>
    <button class="flip" onclick="this.classList.toggle('open')"><span class="front">Simply you</span><span class="back">Not because you're perfect. Because you're you, and you're my favourite.</span><div class="tap">Tap to reveal ♥</div></button>
   </div>
+  <div class="secret" id="secret">You found them all! Reason number seven: everything else. ♥</div>
  </section>
 
  <section class="section">
   <div class="section-head"><div class="kicker">Chapter three · Our little family</div><h2>Look what we made</h2><p class="intro">A life, a home, and two little people who make our hearts walk around outside our bodies.</p></div>
-  <div class="family-photo"><div class="photo" id="family">♥<img src="family.jpg" alt="" onerror="this.remove()"></div><div class="caption">My favourite team. My favourite life.</div></div>
+  <div class="family-photo"><div class="photo" id="family">♥<img src="photo6.jpg" alt="" onerror="this.remove()"></div><div class="caption">My favourite team. My favourite life.</div></div>
  </section>
 
  <section class="section">
   <div class="section-head"><div class="kicker">Chapter four · Make a wish</div><h2>Birthday boy, this one's for you</h2><p class="intro">A tiny birthday moment, just for you.</p></div>
-  <div class="paper cake-wrap"><div class="candles">♧ ♧ ♧</div><div class="cake">🎂</div><div class="wish" id="wish">Close your eyes, make a wish, and tap the button.</div><button class="primary" onclick="blow()">I made a wish ✨</button></div>
+  <div class="paper cake-wrap"><div class="candles"><button type="button" aria-label="Blow out candle">🕯️</button><button type="button" aria-label="Blow out candle">🕯️</button><button type="button" aria-label="Blow out candle">🕯️</button></div><div class="cake">🎂</div><div class="wish" id="wish">Close your eyes, make a wish, and tap each candle to blow it out.</div><button class="primary" onclick="blow()">I made a wish ✨</button></div>
  </section>
 
  <section class="section">
@@ -93,8 +136,67 @@ main{max-width:850px;margin:auto;padding:30px 18px 70px}.section{padding:65px 0 
  <div class="footer">Made with love, for Uzair.<br><span class="tiny">Five years down. A lifetime to go.</span></div>
 </main>
 <script>
-document.getElementById('musicBtn').addEventListener('click',async()=>{const a=document.getElementById('song');if(!a.src){alert('Add your song in the Personalise section first.');return}if(a.paused){try{await a.play();document.getElementById('musicBtn').textContent='♫ Pause our song'}catch(e){alert('Tap again to play your song.')}}else{a.pause();document.getElementById('musicBtn').textContent='♫ Play our song'}});
-function blow(){document.getElementById('wish').textContent='May this year bring you everything your heart has been hoping for. I love you, Yaara. ❤️';document.querySelector('.candles').textContent='✧  ✧  ✧';}
-function openLetter(){document.getElementById('letter').classList.add('show');document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'});}
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const song=$('#song'),musicBtn=$('#musicBtn');
+document.documentElement.classList.add('js');
+
+// Song: starts on his first tap (browsers block sound before that)
+song.onplay=()=>musicBtn.textContent='♫ Pause our song';
+song.onpause=()=>musicBtn.textContent='♫ Play our song';
+const play=()=>song.play().catch(()=>{});
+musicBtn.onclick=()=>song.paused?play():song.pause();
+document.addEventListener('click',e=>{if(!musicBtn.contains(e.target))play()},{once:true});
+
+// Confetti and hearts
+function burst(x,y,n=24,set=['♥','✦','♥','✨','🎉']){
+  for(let i=0;i<n;i++){
+    const b=document.createElement('span');b.className='bit';b.textContent=set[i%set.length];
+    b.style.color=['#d9a441','#c2435f','#e6c999'][i%3];b.style.fontSize=14+Math.random()*20+'px';document.body.append(b);
+    const a=Math.random()*6.28,d=80+Math.random()*220;
+    b.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d+90}px) rotate(300deg)`,opacity:0}],{duration:1300+Math.random()*900,easing:'ease-out',fill:'forwards'}).onfinish=()=>b.remove();
+  }
+}
+const party=()=>[.2,.5,.8].forEach((p,i)=>setTimeout(()=>burst(innerWidth*p,innerHeight*.4,28),i*250));
+const middle=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+for(let i=0;i<14;i++){const h=document.createElement('span');h.className='floaty';h.textContent='♥';h.style.cssText=`left:${Math.random()*96}%;font-size:${12+Math.random()*22}px;animation-duration:${8+Math.random()*9}s;animation-delay:${-Math.random()*15}s`;$('.hero').append(h)}
+
+function openSurprise(){play();party();setTimeout(()=>$('#story').scrollIntoView({behavior:'smooth'}),900)}
+
+// Sections glide in while scrolling
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12});
+$$('.memory,.family-photo,.flip').forEach(e=>io.observe(e));
+
+// Tap a photo to see it full size
+const zoom=document.createElement('div');zoom.className='zoom';zoom.innerHTML='<img alt="">';document.body.append(zoom);
+zoom.onclick=()=>zoom.classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')zoom.classList.remove('on')});
+$$('.photo img').forEach(i=>i.onclick=()=>{zoom.firstChild.src=i.src;zoom.classList.add('on')});
+
+// Little notes, with a secret when all six have been opened
+const found=new Set();
+$$('.flip').forEach(f=>f.addEventListener('click',()=>{
+  if(f.classList.contains('open'))burst(...middle(f),10,['♥']);
+  found.add(f);if(found.size===6&&!$('#secret').classList.contains('on')){$('#secret').classList.add('on');party()}
+}));
+
+// Scratch the family photo
+(function(){
+  const box=$('#family'),c=document.createElement('canvas');c.className='scratch';
+  const w=c.width=box.clientWidth,h=c.height=box.clientHeight,g=c.getContext('2d');
+  g.fillStyle='#b38a50';g.fillRect(0,0,w,h);g.fillStyle='#fffaf1';g.textAlign='center';g.font='italic 26px Georgia,serif';g.fillText('Scratch to reveal ♥',w/2,h/2);
+  box.append(c);g.globalCompositeOperation='destination-out';
+  let down=false,cells=new Set();
+  const rub=e=>{if(!down)return;const x=e.offsetX*w/c.clientWidth,y=e.offsetY*h/c.clientHeight;g.beginPath();g.arc(x,y,w*.09,0,7);g.fill();
+    cells.add((x/w*6|0)+','+(y/h*5|0));if(cells.size>=12){down=false;burst(...middle(c),30);c.remove()}};
+  c.onpointerdown=e=>{down=true;rub(e)};c.onpointermove=rub;window.addEventListener('pointerup',()=>down=false);
+})();
+
+// Candles
+let wished=false;
+$$('.candles button').forEach(b=>b.onclick=()=>{b.classList.add('out');b.textContent='💨';if($$('.candles .out').length===3)blow()});
+function blow(){if(wished){party();return}wished=true;$$('.candles button').forEach(b=>{b.classList.add('out');b.textContent='💨'});$('#wish').textContent='May this year bring you everything your heart has been hoping for. I love you, Yaara. ❤️';party()}
+
+// Letter appears line by line
+function openLetter(){const l=$('#letter');if(l.classList.contains('show'))return;$$('#letter p').forEach((p,i)=>p.style.animationDelay=i*1.1+'s');l.classList.add('show');burst(...middle($('.envelope')),20,['♥']);l.scrollIntoView({behavior:'smooth',block:'start'})}
 </script>
 </body></html>
