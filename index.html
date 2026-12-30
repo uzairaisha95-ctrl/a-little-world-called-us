@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta name="robots" content="noindex">
+<meta name="robots" content="noindex">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4b1d2d">
@@ -28,8 +28,8 @@ main{max-width:850px;margin:auto;padding:30px 18px 70px}.section{padding:65px 0 
 </style>
 </head>
 <body>
-<button class="music-control" id="musicBtn" type="button">♫ Add our song</button>
-<audio id="song" loop></audio>
+<button class="music-control" id="musicBtn" type="button">♫ Play our song</button>
+<audio id="song" src="song.mp3" loop></audio>
 <section class="hero" id="top">
  <div class="hero-inner">
   <div class="eyebrow">A birthday surprise, made with love</div>
@@ -42,26 +42,15 @@ main{max-width:850px;margin:auto;padding:30px 18px 70px}.section{padding:65px 0 
  </div>
 </section>
 <main>
- <details class="admin" open>
-  <summary>Personalise your surprise before sharing</summary>
-  <p>Add your photos and song here. They preview in this browser. To make them appear for Uzair too, the photos and audio need to be embedded in the website before you publish it.</p>
-  <label>Our beginning <input type="file" accept="image/*" onchange="setPhoto(event,'p1')"></label>
-  <label>Wedding / us <input type="file" accept="image/*" onchange="setPhoto(event,'p2')"></label>
-  <label>A favourite memory <input type="file" accept="image/*" onchange="setPhoto(event,'p3')"></label>
-  <label>Uzair with the children <input type="file" accept="image/*" onchange="setPhoto(event,'p4')"></label>
-  <label>Another favourite <input type="file" accept="image/*" onchange="setPhoto(event,'p5')"></label>
-  <label style="display:block">Your song <input type="file" accept="audio/*" onchange="setSong(event)"></label>
-  <div class="tip">Tip: use 5–8 favourite photos, ideally a mix of couple and family moments. Music starts only after he taps play because phones block automatic audio.</div>
- </details>
 
  <section class="section" id="story">
   <div class="section-head"><div class="kicker">Chapter one · The story of us</div><h2>Five years, held in little moments</h2><p class="intro">Every love story is made of ordinary days that somehow become unforgettable.</p></div>
   <div class="timeline">
-   <article class="memory"><div class="photo" id="p1">Add a photo<br>of the beginning</div><div><h3>Where it all began</h3><p>Somewhere along the way, you became my person. And I am so glad our paths crossed.</p><label class="upload">Choose photo<input type="file" accept="image/*" onchange="setPhoto(event,'p1')"></label></div></article>
-   <article class="memory"><div class="photo" id="p2">Add a wedding<br>or couple photo</div><div><h3>The day we became us</h3><p>Five years ago, we started a new chapter. I still love that it's our story to write.</p><label class="upload">Choose photo<input type="file" accept="image/*" onchange="setPhoto(event,'p2')"></label></div></article>
-   <article class="memory"><div class="photo" id="p3">Add a favourite<br>memory</div><div><h3>All the little adventures</h3><p>The laughter, the silly moments, the plans, the surprises—and all the memories still to come.</p><label class="upload">Choose photo<input type="file" accept="image/*" onchange="setPhoto(event,'p3')"></label></div></article>
-   <article class="memory"><div class="photo" id="p4">Add a photo<br>with the children</div><div><h3>Our favourite little team</h3><p>Then came Khadija and Osman, and our world grew in the most beautiful way. Seeing you as their dad gives me another reason to love you.</p><label class="upload">Choose photo<input type="file" accept="image/*" onchange="setPhoto(event,'p4')"></label></div></article>
-   <article class="memory"><div class="photo" id="p5">Add a recent<br>favourite photo</div><div><h3>And here we are</h3><p>Still learning, still laughing, still choosing each other. I wouldn't trade this life we're making.</p><label class="upload">Choose photo<input type="file" accept="image/*" onchange="setPhoto(event,'p5')"></label></div></article>
+   <article class="memory"><div class="photo" id="p1">♥<img src="photo1.jpg" alt="" onerror="this.remove()"></div><div><h3>Where it all began</h3><p>Somewhere along the way, you became my person. And I am so glad our paths crossed.</p></div></article>
+   <article class="memory"><div class="photo" id="p2">♥<img src="photo2.jpg" alt="" onerror="this.remove()"></div><div><h3>The day we became us</h3><p>Five years ago, we started a new chapter. I still love that it's our story to write.</p></div></article>
+   <article class="memory"><div class="photo" id="p3">♥<img src="photo3.jpg" alt="" onerror="this.remove()"></div><div><h3>All the little adventures</h3><p>The laughter, the silly moments, the plans, the surprises—and all the memories still to come.</p></div></article>
+   <article class="memory"><div class="photo" id="p4">♥<img src="photo4.jpg" alt="" onerror="this.remove()"></div><div><h3>Our favourite little team</h3><p>Then came Khadija and Osman, and our world grew in the most beautiful way. Seeing you as their dad gives me another reason to love you.</p></div></article>
+   <article class="memory"><div class="photo" id="p5">♥<img src="photo5.jpg" alt="" onerror="this.remove()"></div><div><h3>And here we are</h3><p>Still learning, still laughing, still choosing each other. I wouldn't trade this life we're making.</p></div></article>
   </div>
  </section>
 
@@ -79,7 +68,7 @@ main{max-width:850px;margin:auto;padding:30px 18px 70px}.section{padding:65px 0 
 
  <section class="section">
   <div class="section-head"><div class="kicker">Chapter three · Our little family</div><h2>Look what we made</h2><p class="intro">A life, a home, and two little people who make our hearts walk around outside our bodies.</p></div>
-  <div class="family-photo"><div class="photo" id="family">Add your favourite family photo</div><div class="caption">My favourite team. My favourite life.</div><label class="upload">Choose family photo<input type="file" accept="image/*" onchange="setPhoto(event,'family')"></label></div>
+  <div class="family-photo"><div class="photo" id="family">♥<img src="family.jpg" alt="" onerror="this.remove()"></div><div class="caption">My favourite team. My favourite life.</div></div>
  </section>
 
  <section class="section">
@@ -104,8 +93,6 @@ main{max-width:850px;margin:auto;padding:30px 18px 70px}.section{padding:65px 0 
  <div class="footer">Made with love, for Uzair.<br><span class="tiny">Five years down. A lifetime to go.</span></div>
 </main>
 <script>
-function setPhoto(e,id){const f=e.target.files&&e.target.files[0];if(!f)return;const el=document.getElementById(id);let img=el.querySelector('img');if(!img){img=document.createElement('img');el.appendChild(img)}img.src=URL.createObjectURL(f);el.style.color='transparent'}
-function setSong(e){const f=e.target.files&&e.target.files[0];if(!f)return;const audio=document.getElementById('song');audio.src=URL.createObjectURL(f);document.getElementById('musicBtn').textContent='♫ Play our song'}
 document.getElementById('musicBtn').addEventListener('click',async()=>{const a=document.getElementById('song');if(!a.src){alert('Add your song in the Personalise section first.');return}if(a.paused){try{await a.play();document.getElementById('musicBtn').textContent='♫ Pause our song'}catch(e){alert('Tap again to play your song.')}}else{a.pause();document.getElementById('musicBtn').textContent='♫ Play our song'}});
 function blow(){document.getElementById('wish').textContent='May this year bring you everything your heart has been hoping for. I love you, Yaara. ❤️';document.querySelector('.candles').textContent='✧  ✧  ✧';}
 function openLetter(){document.getElementById('letter').classList.add('show');document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'});}
