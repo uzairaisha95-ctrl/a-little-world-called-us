@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4b1d2d">
+<title>For Uzair, My Yaara — A Little World Called Us</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Caveat:wght@500;600&display=swap');
+:root{--wine:#4b1d2d;--wine2:#6a3042;--cream:#f7f0e5;--paper:#fffaf1;--ink:#392a27;--gold:#b38a50;--muted:#86766c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+button{font:inherit;cursor:pointer}.hero{min-height:100svh;background:radial-gradient(ellipse at 50% 25%,#754457 0,#4b1d2d 58%,#351522 100%);color:#fff8ed;display:flex;align-items:center;justify-content:center;text-align:center;padding:42px 22px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#d7b77f;opacity:.55;font-size:24px}.hero:before{top:12%;left:12%}.hero:after{right:13%;bottom:16%;font-size:34px}
+.hero-inner{max-width:620px;position:relative;z-index:1}.eyebrow{letter-spacing:.23em;text-transform:uppercase;font-size:10px;color:#e4c99e}.hero h1{font:600 clamp(48px,11vw,82px)/1.02 'Playfair Display',serif;margin:22px 0 8px}.hero h1 em{font-weight:500;color:#e6c999}.hero p{font:italic 19px 'Playfair Display',serif;color:#f1e2d2}.rule{width:70px;height:1px;background:#c6a46e;margin:26px auto}
+.primary{border:1px solid #d9bd8b;background:#f1dfc1;color:#4b1d2d;padding:14px 25px;border-radius:3px;font-weight:600;letter-spacing:.04em;transition:.2s}.primary:hover{transform:translateY(-2px);background:#fff0d7}.small-note{font-size:11px;color:#e3cdb5;margin-top:16px}
+.music-control{position:fixed;z-index:5;right:15px;top:15px;border:1px solid #c8ad85;background:#fffaf1eF;color:var(--wine);padding:10px 13px;border-radius:30px;font-size:12px;box-shadow:0 4px 16px #32101b22}
+main{max-width:850px;margin:auto;padding:30px 18px 70px}.section{padding:65px 0 30px}.section-head{text-align:center;margin-bottom:30px}.kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}h2{font:600 clamp(30px,7vw,44px) 'Playfair Display',serif;color:var(--wine);margin:9px 0}.intro{font:italic 17px 'Playfair Display',serif;color:var(--muted);max-width:530px;margin:0 auto;line-height:1.6}
+.paper{background:var(--paper);border:1px solid #e6d8c4;box-shadow:0 10px 30px #593c2910;padding:24px;position:relative}.paper:before{content:"";position:absolute;inset:7px;border:1px solid #eadfce;pointer-events:none}
+.timeline{display:grid;gap:14px}.memory{display:grid;grid-template-columns:110px 1fr;gap:17px;align-items:center;background:var(--paper);padding:13px;border:1px solid #e8dccb;box-shadow:0 5px 16px #5435220c}.photo{aspect-ratio:4/5;background:linear-gradient(145deg,#e9ddcc,#d6c3ae);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#8a7665;text-align:center;font:16px 'Caveat',cursive;position:relative}.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.memory h3{font:600 22px 'Playfair Display',serif;color:var(--wine);margin:0 0 6px}.memory p{font-size:13px;line-height:1.6;color:#74665d;margin:0}.upload{display:inline-block;margin-top:9px;font-size:11px;color:var(--wine);text-decoration:underline;cursor:pointer}.upload input{display:none}
+.reason-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.flip{min-height:130px;border:1px solid #e5d5bf;background:#fffaf2;color:var(--wine);padding:20px 15px;text-align:center;position:relative;box-shadow:0 5px 15px #5435220b}.flip .front{font:italic 19px 'Playfair Display',serif}.flip .back{display:none;font-size:13px;line-height:1.6;color:#6e554b}.flip.open .front{display:none}.flip.open .back{display:block}.tap{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#b08b5a;margin-top:13px}
+.family-photo{max-width:460px;margin:20px auto 0;transform:rotate(-1deg);padding:13px 13px 45px;background:#fff;box-shadow:0 9px 25px #432a1a20}.family-photo .photo{aspect-ratio:4/3}.family-photo .caption{font:20px 'Caveat',cursive;text-align:center;margin-top:9px}
+.cake-wrap{text-align:center;padding:30px 15px}.cake{font-size:100px;filter:drop-shadow(0 8px 7px #6b3a2a22);animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}.candles{font-size:30px;letter-spacing:8px;color:#bd8d50}.wish{font:italic 20px 'Playfair Display',serif;color:var(--wine);margin:20px auto;max-width:500px;min-height:55px}
+.envelope-area{text-align:center;padding:25px}.envelope{width:min(280px,80vw);height:175px;margin:25px auto;background:#ead8bc;position:relative;border:1px solid #d0b58d;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px #593c2918}.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#d8c09d 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#e1cba9 50%) right/50% 100% no-repeat}.seal{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;background:var(--wine);color:#f5dfb9;display:grid;place-items:center;font:23px 'Playfair Display',serif}.letter{display:none;text-align:left;max-width:620px;margin:20px auto;font:17px/1.9 'Playfair Display',serif;color:#59453a}.letter.show{display:block;animation:fade .8s}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.footer{text-align:center;color:#9a8777;font:italic 16px 'Playfair Display',serif;padding:35px 10px}.tiny{font-size:11px;color:#9a8777;line-height:1.6}.admin{max-width:600px;margin:10px auto 30px;padding:17px;background:#eee3d4;border:1px dashed #c9b69d;font-size:12px;color:#68584b}.admin summary{cursor:pointer;font-weight:600;color:var(--wine)}.admin label{display:inline-block;margin:9px 12px 0 0}.admin input[type=file]{max-width:180px;font-size:11px}.admin input[type=text]{width:100%;padding:8px;border:1px solid #d4c3ae;background:#fffaf2;margin:5px 0 10px}.admin .tip{margin-top:9px;color:#806f61}
+@media(min-width:650px){.reason-grid{grid-template-columns:repeat(3,1fr)}.memory{grid-template-columns:140px 1fr;padding:16px 20px}.section{padding-top:80px}}
+@media(max-width:390px){.memory{grid-template-columns:90px 1fr;gap:12px;padding:10px}.memory h3{font-size:19px}.paper{padding:18px}.reason-grid{gap:8px}.flip{padding:16px 10px}}
+</style>
+</head>
+<body>
+<button class="music-control" id="musicBtn" type="button">♫ Add our song</button>
+<audio id="song" loop></audio>
+<section class="hero" id="top">
+ <div class="hero-inner">
+  <div class="eyebrow">A birthday surprise, made with love</div>
+  <h1>For <em>Uzair</em></h1>
+  <p style="margin-top:4px;font:italic 17px 'Playfair Display',serif;color:#e6c999">My Yaara ♥</p>
+  <p>A little world called us.</p><div class="rule"></div>
+  <p style="font-size:16px">Five years of memories. A million little reasons.<br>And so much more still waiting for us.</p>
+  <button class="primary" onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">Open your surprise&nbsp; ♥</button>
+  <div class="small-note">Made especially for you, by your favourite person.</div>
+ </div>
+</section>
+<main>
+ <details class="admin" open>
+  <summary>Personalise your surprise before sharing</summary>
+  <p>Add your photos and song here. They preview in this browser. To make them appear for Uzair too, the photos and audio need to be embedded in the website before you publish it.</p>
+  <label>Our beginning <input type="file" accept="image/*" onchange="setPhoto(event,'p1')"></label>
+  <label>Wedding / us <input type="file" accept="image/*" onchange="setPhoto(event,'p2')"></label>
+  <label>A favourite memory <input type="file" accept="image/*" onchange="setPhoto(event,'p3')"></label>
+  <label>Uzair with the children <input type="file" accept="image/*" onchange="setPhoto(event,'p4')"></label>
+  <label>Another favourite <input type="file" accept="image/*" onchange="setPhoto(event,'p5')"></label>
+  <label style="display:block">Your song <input type="file" accept="audio/*" onchange="setSong(event)"></label>
+  <div class="tip">Tip: use 5–8 favourite photos, ideally a mix of couple and family moments. Music starts only after he taps play because phones block automatic audio.</div>
+ </details>
+
+ <section class="section" id="story">
+  <div class="section-head"><div class="kicker">Chapter one · The story of us</div><h2>Five years, held in little moments</h2><p class="intro">Every love story is made of ordinary days that somehow become unforgettable.</p></div>
+  <div class="timeline">
+   <article class="memory"><div class="photo" id="p1">Add a photo<br>of the beginning</div><div><h3>Where it all began</h3><p>Somewhere along the way, you became my person. And I am so glad our paths crossed.</p><label class="upload">Choose photo<input type="file" accept="image/*" onchange="setPhoto(event,'p1')"></label></div></article>
+   <article class="memory"><div class="photo" id="p2">Add a wedding<br>or couple photo</div><div><h3>The day we became us</h3><p>Five years ago, we started a new chapter. I still love that it's our story to write.</p><label class="upload">Choose photo<input type="file" accept="image/*" onchange="setPhoto(event,'p2')"></label></div></article>
+   <article class="memory"><div class="photo" id="p3">Add a favourite<br>memory</div><div><h3>All the little adventures</h3><p>The laughter, the silly moments, the plans, the surprises—and all the memories still to come.</p><label class="upload">Choose photo<input type="file" accept="image/*" onchange="setPhoto(event,'p3')"></label></div></article>
+   <article class="memory"><div class="photo" id="p4">Add a photo<br>with the children</div><div><h3>Our favourite little team</h3><p>Then came Khadija and Osman, and our world grew in the most beautiful way. Seeing you as their dad gives me another reason to love you.</p><label class="upload">Choose photo<input type="file" accept="image/*" onchange="setPhoto(event,'p4')"></label></div></article>
+   <article class="memory"><div class="photo" id="p5">Add a recent<br>favourite photo</div><div><h3>And here we are</h3><p>Still learning, still laughing, still choosing each other. I wouldn't trade this life we're making.</p><label class="upload">Choose photo<input type="file" accept="image/*" onchange="setPhoto(event,'p5')"></label></div></article>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-head"><div class="kicker">Chapter two · Little truths</div><h2>Things I adore about you</h2><p class="intro">Tap each little note. Some are serious. Some are very, very you.</p></div>
+  <div class="reason-grid">
+   <button class="flip" onclick="this.classList.toggle('open')"><span class="front">Your smile</span><span class="back">It can turn an ordinary moment into my favourite one.</span><div class="tap">Tap to reveal ♥</div></button>
+   <button class="flip" onclick="this.classList.toggle('open')"><span class="front">Your big heart</span><span class="back">I see the love you give, even in the little things you might not notice.</span><div class="tap">Tap to reveal ♥</div></button>
+   <button class="flip" onclick="this.classList.toggle('open')"><span class="front">Your silly side</span><span class="back">You make me laugh—and occasionally test my patience. Both are talents.</span><div class="tap">Tap to reveal ♥</div></button>
+   <button class="flip" onclick="this.classList.toggle('open')"><span class="front">The way you love me</span><span class="back">Thank you for making love something we can say, show and celebrate.</span><div class="tap">Tap to reveal ♥</div></button>
+   <button class="flip" onclick="this.classList.toggle('open')"><span class="front">The father you are</span><span class="back">Khadija and Osman are lucky to have you. So am I.</span><div class="tap">Tap to reveal ♥</div></button>
+   <button class="flip" onclick="this.classList.toggle('open')"><span class="front">Simply you</span><span class="back">Not because you're perfect. Because you're you, and you're my favourite.</span><div class="tap">Tap to reveal ♥</div></button>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-head"><div class="kicker">Chapter three · Our little family</div><h2>Look what we made</h2><p class="intro">A life, a home, and two little people who make our hearts walk around outside our bodies.</p></div>
+  <div class="family-photo"><div class="photo" id="family">Add your favourite family photo</div><div class="caption">My favourite team. My favourite life.</div><label class="upload">Choose family photo<input type="file" accept="image/*" onchange="setPhoto(event,'family')"></label></div>
+ </section>
+
+ <section class="section">
+  <div class="section-head"><div class="kicker">Chapter four · Make a wish</div><h2>Birthday boy, this one's for you</h2><p class="intro">A tiny birthday moment, just for you.</p></div>
+  <div class="paper cake-wrap"><div class="candles">♧ ♧ ♧</div><div class="cake">🎂</div><div class="wish" id="wish">Close your eyes, make a wish, and tap the button.</div><button class="primary" onclick="blow()">I made a wish ✨</button></div>
+ </section>
+
+ <section class="section">
+  <div class="section-head"><div class="kicker">The last little thing</div><h2>A letter for you</h2><p class="intro">Some things deserve more than a text message.</p></div>
+  <div class="envelope-area"><p class="tiny">A sealed note, written only for Uzair</p><div class="envelope" role="button" tabindex="0" onclick="openLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){openLetter()}"><div class="seal">U ♥</div></div><div class="tiny">Tap the envelope to open</div></div>
+  <div class="paper letter" id="letter">
+   <p><em>My dearest Yaara,</em></p>
+   <p>Happy Birthday, my love.</p>
+   <p>Five years ago, we began building a life together. It hasn't been a perfect story—and I wouldn't want a pretend-perfect one. Ours is made of real days: laughter, little disagreements, busy mornings, long days, unexpected surprises and a thousand moments that belong only to us.</p>
+   <p>Thank you for loving me out loud, for being my partner, and for the family we've created. Watching you with Khadija and Osman is one of the sweetest parts of my life. I hope you know how much you are loved—not only today, but in all the ordinary moments in between.</p>
+   <p>I wish you a year full of peace, good health, success, laughter and dreams coming true. I hope life is gentle with you, and I hope I get to stand beside you through every new chapter.</p>
+   <p>If I could choose again, I would still choose you: for the big adventures, the small routines, the silly jokes and all the beautiful ordinary days.</p>
+   <p><em>Happy Birthday, my favourite human. Here's to you, to us, and to everything still ahead.</em></p>
+   <p style="text-align:right;font:24px 'Caveat',cursive;color:#6a3042">With all my love, always ♥</p>
+  </div>
+ </section>
+ <div class="footer">Made with love, for Uzair.<br><span class="tiny">Five years down. A lifetime to go.</span></div>
+</main>
+<script>
+function setPhoto(e,id){const f=e.target.files&&e.target.files[0];if(!f)return;const el=document.getElementById(id);let img=el.querySelector('img');if(!img){img=document.createElement('img');el.appendChild(img)}img.src=URL.createObjectURL(f);el.style.color='transparent'}
+function setSong(e){const f=e.target.files&&e.target.files[0];if(!f)return;const audio=document.getElementById('song');audio.src=URL.createObjectURL(f);document.getElementById('musicBtn').textContent='♫ Play our song'}
+document.getElementById('musicBtn').addEventListener('click',async()=>{const a=document.getElementById('song');if(!a.src){alert('Add your song in the Personalise section first.');return}if(a.paused){try{await a.play();document.getElementById('musicBtn').textContent='♫ Pause our song'}catch(e){alert('Tap again to play your song.')}}else{a.pause();document.getElementById('musicBtn').textContent='♫ Play our song'}});
+function blow(){document.getElementById('wish').textContent='May this year bring you everything your heart has been hoping for. I love you, Yaara. ❤️';document.querySelector('.candles').textContent='✧  ✧  ✧';}
+function openLetter(){document.getElementById('letter').classList.add('show');document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'center'});}
+</script>
+</body></html>
